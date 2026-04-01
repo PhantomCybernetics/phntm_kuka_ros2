@@ -1,5 +1,21 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://wiki.ros.org/xacro" name="robotiq_gripper">
+
+  <xacro:include filename="$(find phntm_gazebo)/urdf/simbot_mecanum_waffle/cameras.urdf.xacro"/>
+  <xacro:arg name="cameras_pixel_format" default="RGB_INT8"/>
+  <xacro:arg name="encoder_hw_device" default="cuda"/>
+  <xacro:arg name="encoder_bit_rate" default="2000000"/>
+  <xacro:arg name="encoder_input_pixel_format" default=""/>
+  <xacro:arg name="encoder_thread_count" default="2"/>
+  <xacro:arg name="cameras_width" default="1280"/>
+  <xacro:arg name="cameras_height" default="720"/>
+  <xacro:arg name="cameras_anti_aliasing" default="2"/>
+  <xacro:arg name="cameras_fps" default="60"/>
+  <xacro:arg name="depth_cameras_fps" default="30"/>
+  <xacro:arg name="depth_cameras_width" default="800"/>
+  <xacro:arg name="depth_cameras_height" default="600"/>
+  <xacro:arg name="bb_cameras_fps" default="30"/>
+
   <xacro:macro name="robotiq_gripper" params="
         prefix
         parent
@@ -17,6 +33,25 @@
           <child link="${prefix}robotiq_base_link" />
           <origin xyz="0 0 0" rpy="0 0 ${pi/2}" />
         </joint>
+
+         <xacro:robot_camera parent="${prefix}robotiq_base_link" suffix="kuka_palm" fov="1.5"
+          width="$(arg cameras_width)"
+          height="$(arg cameras_height)"
+          pixel_format="$(arg cameras_pixel_format)"
+          encoder_hw_device="$(arg encoder_hw_device)"
+          encoder_bit_rate="$(arg encoder_bit_rate)"
+          encoder_thread_count="$(arg encoder_thread_count)"
+          encoder_input_pixel_format="$(arg encoder_input_pixel_format)"
+          xyz="0.028 0.0 -0.055" rpy="0 ${pi/2} 0"
+          anti_aliasing="$(arg cameras_anti_aliasing)"
+          bounding_boxes="true"
+          fps="$(arg cameras_fps)"
+          depth="true"
+          depth_width="$(arg depth_cameras_width)"
+          depth_height="$(arg depth_cameras_height)"
+          depth_fps="$(arg depth_cameras_fps)"
+          bb_fps="$(arg bb_cameras_fps)"
+        />
 
         <link name="${prefix}robotiq_140_base_link">
         <inertial>

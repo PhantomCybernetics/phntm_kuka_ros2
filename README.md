@@ -1,8 +1,8 @@
-# KUKA-ROS2 Gazebo-Fortress
+# KUKA-ROS2 Gazebo-Harmonic
 
 ## Overview
 
-**KUKA-ROS2** is a repository for integrating a KUKA robotic arm with ROS 2 Humble using **Ignition Gazebo** for simulation and MoveIt 2 for motion planning. This project aims to provide a comprehensive setup for simulating and controlling a KUKA robot in a ROS 2 environment.
+**KUKA-ROS2** is a repository for integrating a KUKA robotic arm with ROS 2 Jazzy using **Gazebo Harmonic** for simulation and MoveIt 2 for motion planning. This project aims to provide a comprehensive setup for simulating and controlling a KUKA robot in a ROS 2 environment.
 This repository does not contain Hardare Integration.
 
 ## Features

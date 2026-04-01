@@ -8,7 +8,7 @@
         <ros2_control name="IgnitionSystem" type="system">
             <!-- Plugins -->
            <hardware>
-                <plugin>ign_ros2_control/IgnitionSystem</plugin>
+                <plugin>gz_ros2_control/IgnitionSystem</plugin>
             </hardware>
 
             <!-- Joint interfaces -->
@@ -69,7 +69,7 @@
         </ros2_control>
     </xacro:macro>
     <gazebo>
-      <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
           <robot_param>robot_description</robot_param>
           <robot_param_node>robot_state_publisher</robot_param_node>
           <parameters>$(find robotiq_description)/config/robotiq_controllers.yaml</parameters>

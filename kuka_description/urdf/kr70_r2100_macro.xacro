@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://wiki.ros.org/xacro">
+
   <xacro:macro name="kuka_kr70_r2100_robot" params="
     prefix
     robot_name

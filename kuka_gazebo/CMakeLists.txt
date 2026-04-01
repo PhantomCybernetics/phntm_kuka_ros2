@@ -7,7 +7,7 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
-find_package(ign_ros2_control REQUIRED)
+find_package(gz_ros2_control REQUIRED)
 find_package(ros_gz REQUIRED)
 find_package(xacro REQUIRED)
 find_package(robotiq_description REQUIRED)
