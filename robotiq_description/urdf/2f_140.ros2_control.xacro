@@ -1,15 +1,15 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-
+    
     <xacro:macro name="robotiq_gripper_ros2_control" params="
         prefix
         sim_ignition:=true">
 
         <ros2_control name="IgnitionSystem" type="system">
             <!-- Plugins -->
-           <hardware>
+           <!-- <hardware>
                 <plugin>gz_ros2_control/IgnitionSystem</plugin>
-            </hardware>
+            </hardware> -->
 
             <!-- Joint interfaces -->
             <!-- With Ignition or Hardware, they handle mimic joints, so we only need this command interface activated -->
@@ -22,8 +22,7 @@
             </joint>
             <!-- When simulating we need to include the rest of the gripper joints -->
             <joint name="${prefix}left_inner_knuckle_joint">
-                <param name="mimic">${prefix}finger_joint</param>
-                <param name="multiplier">-1</param>
+                <mimic joint="${prefix}finger_joint" multiplier="-1" offset="0" />
                 <xacro:unless value="${sim_ignition}">
                     <command_interface name="position"/>
                     <state_interface name="position"/>
@@ -31,8 +30,7 @@
                 </xacro:unless>
             </joint>
             <joint name="${prefix}left_inner_finger_joint">
-                <param name="mimic">${prefix}finger_joint</param>
-                <param name="multiplier">1</param>
+                <mimic joint="${prefix}finger_joint" multiplier="1" offset="0" />
                 <xacro:unless value="${sim_ignition}">
                     <command_interface name="position"/>
                     <state_interface name="position"/>
@@ -40,8 +38,7 @@
                 </xacro:unless>
             </joint>
             <joint name="${prefix}right_outer_knuckle_joint">
-                <param name="mimic">${prefix}finger_joint</param>
-                <param name="multiplier">-1</param>
+                <mimic joint="${prefix}finger_joint" multiplier="-1" offset="0" />
                 <xacro:unless value="${sim_ignition}">
                     <command_interface name="position"/>
                     <state_interface name="position"/>
@@ -49,8 +46,7 @@
                 </xacro:unless>
             </joint>
             <joint name="${prefix}right_inner_knuckle_joint">
-                <param name="mimic">${prefix}finger_joint</param>
-                <param name="multiplier">-1</param>
+                <mimic joint="${prefix}finger_joint" multiplier="-1" offset="0" />
                 <xacro:unless value="${sim_ignition}">
                     <command_interface name="position"/>
                     <state_interface name="position"/>
@@ -58,8 +54,7 @@
                 </xacro:unless>
             </joint>
             <joint name="${prefix}right_inner_finger_joint">
-                <param name="mimic">${prefix}finger_joint</param>
-                <param name="multiplier">1</param>
+                <mimic joint="${prefix}finger_joint" multiplier="1" offset="0" />
                 <xacro:unless value="${sim_ignition}">
                     <command_interface name="position"/>
                     <state_interface name="position"/>

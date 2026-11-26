@@ -15,6 +15,7 @@
   <xacro:arg name="depth_cameras_width" default="800"/>
   <xacro:arg name="depth_cameras_height" default="600"/>
   <xacro:arg name="bb_cameras_fps" default="30"/>
+  <xacro:arg name="enable_gripper_top_camera" default="false"/>
 
   <xacro:macro name="robotiq_gripper" params="
         prefix
@@ -34,7 +35,7 @@
           <origin xyz="0 0 0" rpy="0 0 ${pi/2}" />
         </joint>
 
-         <xacro:robot_camera parent="${prefix}robotiq_base_link" suffix="kuka_palm" fov="1.5"
+        <xacro:robot_camera parent="${prefix}robotiq_base_link" suffix="kuka_palm" fov="1.5"
           width="$(arg cameras_width)"
           height="$(arg cameras_height)"
           pixel_format="$(arg cameras_pixel_format)"
@@ -52,6 +53,47 @@
           depth_fps="$(arg depth_cameras_fps)"
           bb_fps="$(arg bb_cameras_fps)"
         />
+
+        <!-- test camera looking at the gripper from the top -->
+        <xacro:if value="$(arg enable_gripper_top_camera)">  
+          <link name="camera_test_frame" />
+          <joint name="camera_test_joint" type="fixed">
+            <parent link="tool0" />
+            <child link="camera_test_frame" />
+            <origin xyz="0.0 0.3 0.1" rpy="${pi/2.0} ${pi} 0"/>
+          </joint>
+
+          <gazebo reference="camera_test_frame">
+            <sensor name="camera_test" type="camera">
+              <gz_frame_id>camera_test_frame</gz_frame_id>
+              <pose>0 0 0 0 -${pi/2.0} ${pi/2.0}</pose>
+              <always_on>true</always_on>
+              <update_rate>$(arg cameras_fps)</update_rate>
+              <visualize>false</visualize>
+              <topic>rgb_test/raw</topic>
+              <camera>
+                <camera_info_topic>rgb_test/camera_info</camera_info_topic>
+                <camera_h264_topic>rgb_test/h264</camera_h264_topic>
+                <horizontal_fov>1.5</horizontal_fov>
+                <encoder_hw_device>$(arg encoder_hw_device)</encoder_hw_device>
+                <encoder_bit_rate>$(arg encoder_bit_rate)</encoder_bit_rate>
+                <encoder_input_pixel_format>$(arg encoder_input_pixel_format)</encoder_input_pixel_format>
+                <encoder_thread_count>$(arg encoder_thread_count)</encoder_thread_count>
+                <bounding_boxes>false</bounding_boxes>
+                <image>
+                  <width>$(arg cameras_width)</width>
+                  <height>$(arg cameras_height)</height>
+                  <format>$(arg cameras_pixel_format)</format>
+                  <anti_aliasing>$(arg cameras_anti_aliasing)</anti_aliasing>
+                </image>
+                <clip>
+                  <near>0.001</near> <!-- less than collider to prevent seeing through walls -->
+                  <far>100</far>
+                </clip>
+              </camera>
+            </sensor>
+          </gazebo>
+        </xacro:if>
 
         <link name="${prefix}robotiq_140_base_link">
         <inertial>

@@ -19,7 +19,6 @@
     <!-- Import control_xacro -->
     <xacro:include filename="kr70_r2100.ros2_control.xacro" />
 
-
     <xacro:kr70_r2100_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
 
 </robot>

@@ -8,21 +8,21 @@
       <joint name="${prefix}joint_1">
         <command_interface name="position"/>
         <state_interface name="position">
-          <param name="initial_value">0.0</param>
+          <param name="initial_value">3.1</param>
         </state_interface>
         <state_interface name="velocity"/>
       </joint>
       <joint name="${prefix}joint_2">
         <command_interface name="position"/>
         <state_interface name="position">
-          <param name="initial_value">-1.5708</param>
+          <param name="initial_value">-1.6</param>
         </state_interface>
         <state_interface name="velocity"/>
       </joint>
       <joint name="${prefix}joint_3">
         <command_interface name="position"/>
         <state_interface name="position">
-          <param name="initial_value">1.5708</param>
+          <param name="initial_value">-1.6</param>
         </state_interface>
         <state_interface name="velocity"/>
       </joint>
@@ -36,44 +36,39 @@
       <joint name="${prefix}joint_5">
         <command_interface name="position"/>
         <state_interface name="position">
-          <param name="initial_value">0.0</param>
+          <param name="initial_value">-1.6</param>
         </state_interface>
         <state_interface name="velocity"/>
       </joint>
       <joint name="${prefix}joint_6">
         <command_interface name="position"/>
         <state_interface name="position">
-          <param name="initial_value">0.0</param>
+          <param name="initial_value">1.0</param>
         </state_interface>
         <state_interface name="velocity"/>
       </joint>
       <joint name="${prefix}finger_joint">
           <command_interface name="position" />
           <state_interface name="position">
-              <param name="initial_value">0.695</param>
+              <param name="initial_value">0</param>
           </state_interface>
           <state_interface name="velocity"/>
       </joint>
       <!-- When simulating we need to include the rest of the gripper joints -->
       <joint name="${prefix}left_inner_knuckle_joint">
-          <param name="mimic">${prefix}finger_joint</param>
-          <param name="multiplier">-1</param>
+        <mimic joint="${prefix}finger_joint" multiplier="-1" offset="0" />
       </joint>
       <joint name="${prefix}left_inner_finger_joint">
-          <param name="mimic">${prefix}finger_joint</param>
-          <param name="multiplier">1</param>
+        <mimic joint="${prefix}finger_joint" multiplier="1" offset="0" />
       </joint>
       <joint name="${prefix}right_outer_knuckle_joint">
-          <param name="mimic">${prefix}finger_joint</param>
-          <param name="multiplier">-1</param>
+        <mimic joint="${prefix}finger_joint" multiplier="-1" offset="0" />
       </joint>
       <joint name="${prefix}right_inner_knuckle_joint">
-          <param name="mimic">${prefix}finger_joint</param>
-          <param name="multiplier">-1</param>
+        <mimic joint="${prefix}finger_joint" multiplier="-1" offset="0" />
       </joint>
       <joint name="${prefix}right_inner_finger_joint">
-          <param name="mimic">${prefix}finger_joint</param>
-          <param name="multiplier">1</param>
+        <mimic joint="${prefix}finger_joint" multiplier="1" offset="0" />
       </joint>
     </ros2_control>
   </xacro:macro>
